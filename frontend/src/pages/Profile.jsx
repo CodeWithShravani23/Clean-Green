@@ -90,10 +90,11 @@ const Profile = () => {
             <div className="relative group">
                 <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-[6px] border-white shadow-premium overflow-hidden bg-white ring-1 ring-slate-100">
                     <img 
-                      src={user?.profilePicture} 
-                      alt={user?.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
+  src={user?.profilePicture || "https://img.freepik.com/premium-vector/green-white-sign-man-template_1163725-2422.jpg"} 
+  alt={user?.name || "User"}
+  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+/>
+
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center cursor-pointer backdrop-blur-[2px]">
                         <Camera className="text-white h-7 w-7" />
                     </div>
