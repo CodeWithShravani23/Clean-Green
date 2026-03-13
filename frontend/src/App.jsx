@@ -61,11 +61,11 @@ function App() {
                 },
                 success: {
                   iconTheme: {
-                    primary: '#10b981',
+                    primary: '#6fbf73',
                     secondary: '#fff',
                   },
                   style: {
-                    border: '1px solid #10b981',
+                    border: '1px solid #6fbf73',
                     background: '#f0fdf4',
                     color: '#166534',
                   },

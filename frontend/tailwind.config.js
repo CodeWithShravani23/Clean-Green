@@ -12,10 +12,15 @@ export default {
         primary: {
           50: '#f0fdf4',
           100: '#dcfce7',
-          500: '#10b981', // Emerald/Green Primary
-          600: '#059669',
-          700: '#047857', // Deep Green
-          900: '#064e3b',
+          // Brand green (hsl(122, 40%, 64%) ≈ #6fbf73)
+          500: '#6fbf73',
+          600: '#5aa760',
+          700: '#4b8f50',
+          900: '#2e5b32',
+        },
+        // Override key emerald shade to match brand green
+        emerald: {
+          500: '#6fbf73',
         },
         saffron: {
           50: '#fff7ed',

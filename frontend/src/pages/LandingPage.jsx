@@ -89,7 +89,7 @@ const LandingPage = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                    <div className="relative rounded-xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(16,185,129,0.2)] border border-emerald-100 bg-white aspect-video lg:aspect-[4/3] group">
+                    <div className="relative rounded-xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(111,191,115,0.2)] border border-emerald-100 bg-white aspect-video lg:aspect-[4/3] group">
                         <img 
                             src={HeroImage} 
                             alt="Sustainable Logistics Hub" 
