@@ -39,6 +39,7 @@ const auth = require('./src/routes/authRoutes');
 const pickups = require('./src/routes/pickupRoutes');
 const { router: admin, collectorRouter } = require('./src/routes/adminRoutes');
 const marketplace = require('./src/routes/marketplaceRoutes');
+const products = require('./src/routes/productRoutes');
 const rates = require('./src/routes/rateRoutes');
 const chat = require('./src/routes/chatRoutes');
 
@@ -47,6 +48,7 @@ app.use('/api/pickups', pickups);
 app.use('/api/admin', admin);
 app.use('/api/collector', collectorRouter);
 app.use('/api/marketplace', marketplace);
+app.use('/api/products', products);
 app.use('/api/rates', rates);
 app.use('/api/chat', chat);
 app.get('/', (req, res) => {

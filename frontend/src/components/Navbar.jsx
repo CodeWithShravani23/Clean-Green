@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, LogOut, User, Recycle, LayoutDashboard, IndianRupee, ShieldCheck } from 'lucide-react';
+import { Menu, X, LogOut, User, Recycle, LayoutDashboard, IndianRupee, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../utils/cn';
 
@@ -64,6 +64,23 @@ const Navbar = () => {
                     <span>Dashboard</span>
                   </div>
                 </Link>
+                {user.role === 'citizen' && (
+                  <Link
+                    to="/shop"
+                    title="Recycled Products Store"
+                    className={cn(
+                      "px-4 py-2 text-sm font-medium rounded-lg transition-all",
+                      location.pathname === '/shop' 
+                        ? "text-emerald-500 bg-emerald-50" 
+                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                    )}
+                  >
+                    <div className="flex items-center gap-2">
+                      <ShoppingBag className="h-4 w-4" />
+                      <span>Shop Products</span>
+                    </div>
+                  </Link>
+                )}
                 <Link 
                     to="/rates" 
                     title="Rates"
@@ -188,6 +205,20 @@ const Navbar = () => {
                 >
                   <LayoutDashboard className="h-4 w-4" /> Dashboard
                 </Link>
+                {user.role === 'citizen' && (
+                  <Link 
+                    to="/shop" 
+                    onClick={toggleMenu} 
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                      location.pathname === '/shop'
+                        ? "text-emerald-600 bg-emerald-50"
+                        : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
+                    )}
+                  >
+                    <ShoppingBag className="h-4 w-4" /> Shop Products
+                  </Link>
+                )}
                 <Link 
                   to="/rates" 
                   onClick={toggleMenu} 
