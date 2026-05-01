@@ -10,6 +10,15 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -32,64 +41,48 @@ const Navbar = () => {
     }
   }, [isOpen]);
 
+  const navLinkClass = (isActive) => cn(
+    "px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 relative",
+    isActive 
+      ? "bg-primary-500 text-white shadow-lg shadow-primary-500/30" 
+      : "text-white/70 hover:text-white hover:bg-white/10"
+  );
+
   return (
-    <nav className="bg-white/95 backdrop-blur-lg border-b border-slate-200/50 sticky top-0 z-50 shadow-sm">
+    <nav className={cn(
+      "fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b",
+      scrolled ? "bg-slate-950/60 backdrop-blur-xl border-white/10 py-3 shadow-glass" : "bg-transparent border-transparent py-5"
+    )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center">
           <div className="flex items-center">
             <Link to="/" className="flex-shrink-0 flex items-center gap-2.5 group">
-              <div className="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-200">
-                <Recycle className="h-5 w-5 text-white group-hover:rotate-12 transition-transform duration-300" />
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/20 group-hover:shadow-primary-500/40 group-hover:scale-105 transition-all duration-300">
+                <Recycle className="h-6 w-6 text-white group-hover:rotate-12 transition-transform duration-300" />
               </div>
-              <span className="font-semibold text-lg tracking-tight text-slate-900 group-hover:text-emerald-500 transition-colors duration-200">CleanLink</span>
+              <span className="font-display font-bold text-xl tracking-wide text-white group-hover:text-primary-400 transition-colors duration-300">CleanLink</span>
             </Link>
           </div>
           
           {/* Desktop Menu */}
-          <div className="hidden md:flex md:items-center md:space-x-1">
+          <div className="hidden md:flex md:items-center md:space-x-2">
             {user ? (
-              <>
+              <div className="flex items-center bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-glass mr-4">
                 <Link 
                     to="/dashboard" 
                     title="Dashboard"
-                    className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 relative",
-                      location.pathname === '/dashboard' 
-                        ? "text-emerald-500 bg-emerald-50 font-semibold" 
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50/80"
-                    )}
+                    className={navLinkClass(location.pathname === '/dashboard')}
                 >
                   <div className="flex items-center gap-2">
                     <LayoutDashboard className="h-4 w-4" />
                     <span>Dashboard</span>
                   </div>
                 </Link>
-                {user.role === 'citizen' && (
-                  <Link
-                    to="/shop"
-                    title="Recycled Products Store"
-                    className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-lg transition-all",
-                      location.pathname === '/shop' 
-                        ? "text-emerald-500 bg-emerald-50" 
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
-                      <ShoppingBag className="h-4 w-4" />
-                      <span>Shop Products</span>
-                    </div>
-                  </Link>
-                )}
+
                 <Link 
                     to="/rates" 
                     title="Rates"
-                    className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-lg transition-all",
-                      location.pathname === '/rates' 
-                        ? "text-emerald-500 bg-emerald-50" 
-                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                    )}
+                    className={navLinkClass(location.pathname === '/rates')}
                 >
                   <div className="flex items-center gap-2">
                     <IndianRupee className="h-4 w-4" />
@@ -101,12 +94,7 @@ const Navbar = () => {
                     <Link 
                         to="/admin" 
                         title="Admin Panel"
-                        className={cn(
-                          "px-4 py-2 text-sm font-medium rounded-lg transition-all",
-                          location.pathname === '/admin' 
-                            ? "text-emerald-500 bg-emerald-50" 
-                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                        )}
+                        className={navLinkClass(location.pathname === '/admin')}
                     >
                         <div className="flex items-center gap-2">
                           <ShieldCheck className="h-4 w-4" />
@@ -114,63 +102,67 @@ const Navbar = () => {
                         </div>
                     </Link>
                 )}
-                
-                <div className="h-6 w-px bg-slate-200 mx-2" />
-                
-                <div className="flex items-center space-x-2">
-                    <Link 
-                        to="/profile" 
-                        title="Profile"
-                        className="flex items-center gap-2.5 px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg transition-all duration-200 group/profile"
-                    >
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center border border-emerald-200 group-hover/profile:ring-2 group-hover/profile:ring-emerald-200 transition-all duration-200">
-                           {user.profilePicture ? (
-                             <img src={user.profilePicture} alt={user.name} className="w-full h-full rounded-full object-cover" />
-                           ) : (
-                             <User className="h-4 w-4 text-emerald-500" />
-                           )}
-                        </div>
-                        <span className="text-sm font-medium group-hover/profile:text-slate-900 transition-colors truncate max-w-[120px]">{user.name?.split(' ')[0] || 'User'}</span>
-                    </Link>
-                    <button
-                        onClick={handleLogout}
-                        title="Logout"
-                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
-                    >
-                        <LogOut className="h-4 w-4" />
-                    </button>
-                </div>
-              </>
-            ) : (
-              <div className="flex items-center space-x-6">
-                {location.pathname === '/' && (
-                    <>
-                        <a href="#features" className="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors">
+              </div>
+            ) : null}
+            
+            <div className="flex items-center space-x-3">
+              {user ? (
+                <>
+                  <Link 
+                      to="/profile" 
+                      title="Profile"
+                      className="flex items-center gap-2.5 pl-2 pr-4 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all duration-300 group/profile backdrop-blur-md"
+                  >
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-400/20 to-primary-500/20 flex items-center justify-center border border-primary-500/30 group-hover/profile:border-primary-400 transition-all duration-300">
+                         {user.profilePicture ? (
+                           <img src={user.profilePicture} alt={user.name} className="w-full h-full rounded-full object-cover" />
+                         ) : (
+                           <User className="h-4 w-4 text-primary-400" />
+                         )}
+                      </div>
+                      <span className="text-sm font-medium text-white/90 group-hover/profile:text-white transition-colors truncate max-w-[120px]">{user.name?.split(' ')[0] || 'User'}</span>
+                  </Link>
+                  <button
+                      onClick={handleLogout}
+                      title="Logout"
+                      className="p-2.5 text-white/50 hover:text-red-400 hover:bg-red-500/10 rounded-full transition-all backdrop-blur-md border border-transparent hover:border-red-500/20"
+                  >
+                      <LogOut className="h-4 w-4" />
+                  </button>
+                </>
+              ) : (
+                <>
+                  {location.pathname === '/' && (
+                    <div className="flex items-center space-x-1 mr-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-glass">
+                        <a href="#features" className={navLinkClass(false)}>
                             Features
                         </a>
-                        <a href="#benefits" className="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors">
+                        <a href="#benefits" className={navLinkClass(false)}>
                             Benefits
                         </a>
-                        <a href="#market-rates" className="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors">
+                        <a href="#market-rates" className={navLinkClass(false)}>
                             Rates
                         </a>
-                    </>
-                )}
-                <Link to="/login" className="text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors">
-                  Login
-                </Link>
-                <Link to="/register" className="bg-emerald-500 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-400 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200">
-                  Get Started
-                </Link>
-              </div>
-            )}
+                    </div>
+                  )}
+                  <div className="flex items-center gap-3">
+                    <Link to="/login" className="px-5 py-2.5 text-sm font-medium text-white/80 hover:text-white transition-colors">
+                      Log in
+                    </Link>
+                    <Link to="/register" className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-primary-500 hover:bg-primary-400 shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 hover:-translate-y-0.5 transition-all duration-300">
+                      Get Started
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Mobile menu button */}
           <div className="flex items-center md:hidden">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 focus:outline-none transition-colors"
+              className="inline-flex items-center justify-center p-2.5 rounded-xl text-white/80 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 focus:outline-none transition-all backdrop-blur-md"
             >
               <span className="sr-only">Open main menu</span>
               {isOpen ? <X className="block h-5 w-5" /> : <Menu className="block h-5 w-5" />}
@@ -183,94 +175,82 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, height: 0, scale: 0.95 }}
+            animate={{ opacity: 1, height: 'auto', scale: 1 }}
+            exit={{ opacity: 0, height: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-slate-200/50 shadow-lg overflow-hidden"
+            className="md:hidden absolute top-full left-4 right-4 mt-2 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-premium overflow-hidden origin-top"
           >
-          <div className="px-4 pt-2 pb-4 space-y-1">
-
+          <div className="p-4 space-y-2">
             {user ? (
               <>
                 <Link 
                   to="/dashboard" 
                   onClick={toggleMenu} 
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                    "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                     location.pathname === '/dashboard'
-                      ? "text-emerald-600 bg-emerald-50"
-                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
+                      ? "text-white bg-primary-500"
+                      : "text-white/70 hover:text-white hover:bg-white/10"
                   )}
                 >
-                  <LayoutDashboard className="h-4 w-4" /> Dashboard
+                  <LayoutDashboard className="h-5 w-5" /> Dashboard
                 </Link>
-                {user.role === 'citizen' && (
-                  <Link 
-                    to="/shop" 
-                    onClick={toggleMenu} 
-                    className={cn(
-                      "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
-                      location.pathname === '/shop'
-                        ? "text-emerald-600 bg-emerald-50"
-                        : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
-                    )}
-                  >
-                    <ShoppingBag className="h-4 w-4" /> Shop Products
-                  </Link>
-                )}
+
                 <Link 
                   to="/rates" 
                   onClick={toggleMenu} 
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                    "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                     location.pathname === '/rates'
-                      ? "text-emerald-600 bg-emerald-50"
-                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
+                      ? "text-white bg-primary-500"
+                      : "text-white/70 hover:text-white hover:bg-white/10"
                   )}
                 >
-                  <IndianRupee className="h-4 w-4" /> Rates
+                  <IndianRupee className="h-5 w-5" /> Rates
                 </Link>
                 <Link 
                   to="/profile" 
                   onClick={toggleMenu} 
-                  className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all"
                 >
-                  <User className="h-4 w-4" /> Profile
+                  <User className="h-5 w-5" /> Profile
                 </Link>
-                <div className="mt-4 pt-4 border-t border-slate-200 px-4">
+                <div className="mt-4 pt-4 border-t border-white/10">
                     <button
                         onClick={() => {
                             handleLogout();
                             toggleMenu();
                         }}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+                        className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium text-red-400 bg-red-500/10 hover:bg-red-500/20 transition-all border border-red-500/20"
                     >
-                        <LogOut className="h-4 w-4" /> Logout
+                        <LogOut className="h-5 w-5" /> Logout
                     </button>
                 </div>
               </>
             ) : (
               <div className="space-y-2">
                 {location.pathname === '/' && (
-                    <>
-                        <a href="#features" onClick={toggleMenu} className="block px-4 py-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 text-center transition-colors">
+                    <div className="bg-white/5 rounded-xl p-2 space-y-1 mb-4 border border-white/5">
+                        <a href="#features" onClick={toggleMenu} className="block px-4 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all">
                             Features
                         </a>
-                        <a href="#benefits" onClick={toggleMenu} className="block px-4 py-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 text-center transition-colors">
+                        <a href="#benefits" onClick={toggleMenu} className="block px-4 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all">
                             Benefits
                         </a>
-                        <a href="#market-rates" onClick={toggleMenu} className="block px-4 py-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 text-center transition-colors">
+                        <a href="#market-rates" onClick={toggleMenu} className="block px-4 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all">
                             Rates
                         </a>
-                    </>
+                    </div>
                 )}
-                <Link to="/login" onClick={toggleMenu} className="block px-4 py-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 text-center transition-colors">
-                  Login
-                </Link>
-                <Link to="/register" onClick={toggleMenu} className="block px-4 py-3 rounded-lg text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-400 text-center shadow-sm transition-colors">
-                  Register
-                </Link>
+                <div className="grid grid-cols-2 gap-3">
+                  <Link to="/login" onClick={toggleMenu} className="flex justify-center items-center px-4 py-3 rounded-xl text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/10 transition-all">
+                    Log in
+                  </Link>
+                  <Link to="/register" onClick={toggleMenu} className="flex justify-center items-center px-4 py-3 rounded-xl text-sm font-semibold text-white bg-primary-500 hover:bg-primary-400 shadow-lg shadow-primary-500/30 transition-all">
+                    Get Started
+                  </Link>
+                </div>
               </div>
             )}
           </div>

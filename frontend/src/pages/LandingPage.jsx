@@ -4,322 +4,241 @@ import api from '../utils/api';
 import { ArrowRight, Recycle, Truck, Users, Coins, TrendingUp, ShieldCheck, BarChart3, Globe, Building2, Calculator, Zap, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import HeroImage from '../assets/hero_waste_management.png';
-import FeatureRecycling from '../assets/feature_recycling.png';
-import FeatureEco from '../assets/feature_eco.png';
+import PageWrapper from '../components/PageWrapper';
 
 const LandingPage = () => {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [rates, setRates] = useState([]);
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const [rates, setRates] = useState([]);
 
-  useEffect(() => {
-    if (user) {
-      navigate('/dashboard');
-    }
-  }, [user, navigate]);
-
-  useEffect(() => {
-    const fetchRates = async () => {
-      try {
-        const { data } = await api.get('/rates');
-        if (data.success) {
-           setRates(data.data.slice(0, 4));
+    useEffect(() => {
+        if (user) {
+            navigate('/dashboard');
         }
-      } catch (error) {
-        console.error("Failed to fetch rates", error);
-      }
+    }, [user, navigate]);
+
+    useEffect(() => {
+        const fetchRates = async () => {
+            try {
+                const { data } = await api.get('/rates');
+                if (data.success) {
+                    setRates(data.data.slice(0, 4));
+                }
+            } catch (error) {
+                console.error("Failed to fetch rates", error);
+            }
+        };
+        fetchRates();
+    }, []);
+
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
     };
-    fetchRates();
-  }, []);
 
-  const containerVariants = {
-      hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+    const itemVariants = {
+        hidden: { opacity: 0, y: 15 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+    };
 
-  const itemVariants = {
-      hidden: { opacity: 0, y: 15 },
-      visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-  };
+    return (
+        <PageWrapper bgImage="/assets/images/login_background.png">
 
-  return (
-    <div className="min-h-screen bg-white selection:bg-emerald-100 selection:text-emerald-900">
-      
-      {/* PROFESSIONAL HERO SECTION */}
-      <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-40 overflow-hidden bg-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-            <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-                
-                {/* Text Content */}
-                <motion.div 
-                   className="w-full lg:w-1/2 text-left"
-                   initial="hidden"
-                   animate="visible"
-                   variants={containerVariants}
+            {/* IMMERSIVE HERO SECTION */}
+            <section className="relative flex flex-col items-center justify-center pt-20 pb-16 lg:py-32 text-center min-h-[90vh]">
+                <motion.div
+                    className="max-w-4xl mx-auto flex flex-col items-center"
+                    initial="hidden"
+                    animate="visible"
+                    variants={containerVariants}
                 >
-                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 py-1.5 px-4 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 text-[10px] font-bold uppercase tracking-[2px] mb-8">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                        Smart Waste Collection
+                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-widest mb-8">
+                        <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse-slow" />
+                        Sustainable Living Made Easy
                     </motion.div>
-                    
-                    <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 mb-8 leading-[1.05] tracking-tight">
-                        Best Prices for <br />
-                        <span className="text-emerald-500 font-medium">Your Scrap.</span>
+
+                    <motion.h1 variants={itemVariants} className="text-5xl sm:text-6xl lg:text-8xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tight">
+                        Turn your Waste into <br />
+                        <span className="text-primary-400">Green Impact.</span>
                     </motion.h1>
-                    
-                    <motion.p variants={itemVariants} className="text-base md:text-lg text-slate-600 mb-10 leading-relaxed max-w-lg font-medium">
-                        Turn your household waste into cash. We provide reliable service for automated pickup, proper recycling, and instant payment.
+
+                    <motion.p variants={itemVariants} className="text-lg md:text-xl text-white/80 mb-10 leading-relaxed max-w-2xl font-medium">
+                        Connect with verified recyclers, track your environmental footprint, and earn rewards. The premier ecosystem for modern sustainability.
                     </motion.p>
-                    
-                    <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
-                        <Link to="/register" className="group bg-emerald-500 text-white px-8 py-4 rounded-xl font-bold text-[11px] uppercase tracking-widest hover:bg-emerald-400 transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-200">
-                            Sell Now <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+
+                    <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <Link to="/register" className="group bg-primary-500 text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-primary-400 transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-primary-500/30">
+                            Get Started <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
-                        <Link to="/rates" className="bg-white text-emerald-500 px-8 py-4 rounded-xl font-bold text-[11px] uppercase tracking-widest hover:bg-emerald-50 transition-all border border-emerald-100 text-center">
-                            Check Prices
+                        <Link to="/rates" className="bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white/20 transition-all border border-white/20 text-center">
+                            View Market Rates
                         </Link>
                     </motion.div>
                 </motion.div>
+            </section>
 
-                {/* Hero Asset */}
-                <motion.div 
-                    className="w-full lg:w-1/2"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                >
-                    <div className="relative rounded-xl overflow-hidden shadow-[0_32px_64px_-16px_rgba(111,191,115,0.2)] border border-emerald-100 bg-white aspect-video lg:aspect-[4/3] group">
-                        <img 
-                            src={HeroImage} 
-                            alt="Sustainable Logistics Hub" 
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/30 to-transparent pointer-events-none" />
-                    </div>
-                </motion.div>
-            </div>
-        </div>
-        
-        {/* Background Gradient */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-emerald-400/10 rounded-full blur-[120px] -mr-40 -mt-40 pointer-events-none" />
-      </section>
-
-      {/* OPERATIONAL STANDARDS (Features) */}
-      <section id="features" className="py-32 bg-emerald-50/30 border-y border-emerald-100">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8">
-              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
-                  <div className="max-w-2xl">
-                    <div className="flex items-center gap-2 mb-4">
-                        <Zap className="h-4 w-4 text-emerald-500" />
-                        <span className="text-[10px] font-bold uppercase tracking-[2px] text-emerald-500">How It Works</span>
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Recycling Made Easy</h2>
-                    <p className="text-slate-600 font-medium mt-4 text-sm leading-relaxed">A simple and transparent way to manage waste, track your impact, and earn rewards for a cleaner planet.</p>
-                  </div>
-                  <Link to="/register" className="text-emerald-500 font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 group border-b-2 border-emerald-200 pb-1 hover:border-emerald-400 transition-colors">
-                      Join the Team <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-              </div>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {[
-                      { icon: Truck, title: 'Fast Pickup', desc: 'Smart routing ensures our trucks reach you quickly and efficiently.' },
-                      { icon: Coins, title: 'Instant Payment', desc: 'Get paid directly to your account immediately after pickup.' },
-                      { icon: BarChart3, title: 'Track Your Impact', desc: 'See how much waste you have recycled in real-time.' },
-                      { icon: ShieldCheck, title: 'Safe & Legal', desc: 'We follow all environmental rules and regulations.' },
-                      { icon: Users, title: 'Verified Agents', desc: 'All our pickup staff are verified and trained professionals.' },
-                      { icon: Globe, title: 'Fair Market Rates', desc: 'We sell directly to recyclers to give you the best price.' }
-                  ].map((feature, i) => (
-                      <div key={i} className="bg-white p-10 rounded-xl border border-emerald-100 shadow-sm hover:border-emerald-300 transition-all group">
-                          <div className="w-12 h-12 bg-emerald-50 rounded-lg border border-slate-100 flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-white transition-all">
-                              <feature.icon className="h-5 w-5" />
-                          </div>
-                          <h3 className="text-base font-bold text-slate-900 mb-3 tracking-tight">{feature.title}</h3>
-                          <p className="text-slate-600 text-xs font-medium leading-relaxed">{feature.desc}</p>
-                      </div>
-                  ))}
-              </div>
-          </div>
-      </section>
-
-      {/* BENEFITS COMPARISON */}
-      <section id="benefits" className="py-24 bg-white border-b border-slate-50">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8">
-              <div className="text-center mb-16">
-                  <span className="text-[10px] font-bold uppercase tracking-[2px] text-emerald-500 block mb-3">Why Choose Us</span>
-                  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">One Platform, Two Ecosystems</h2>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
-                  {/* Citizen Benefit Card */}
-                  <div className="bg-emerald-50/50 rounded-3xl p-10 border border-emerald-100 flex flex-col">
-                      <div className="mb-8">
-                          <h3 className="text-2xl font-bold text-slate-900 mb-2">For Citizens</h3>
-                          <p className="text-slate-600 font-medium text-sm">Household generators & small businesses</p>
-                      </div>
-                      <ul className="space-y-6 mb-10 flex-1">
-                           {[
-                               "Instant cash payment for recyclables",
-                               "Convenient doorstep pickup scheduling",
-                               "Real-time carbon footprint tracking",
-                               "Transparent pricing based on market rates"
-                           ].map((item, i) => (
-                               <li key={i} className="flex items-start gap-3">
-                                   <div className="mt-1 min-w-5 h-5 rounded-full bg-emerald-200 flex items-center justify-center">
-                                       <Check className="h-3 w-3 text-emerald-600" />
-                                   </div>
-                                   <span className="text-slate-700 font-medium text-sm leading-relaxed">{item}</span>
-                               </li>
-                           ))}
-                      </ul>
-                      <Link to="/register" className="w-full py-4 rounded-xl bg-white border border-emerald-200 text-emerald-600 font-bold text-xs uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-all text-center shadow-sm">
-                          Start Recycling
-                      </Link>
-                  </div>
-
-                  {/* Collector Benefit Card */}
-                  <div className="bg-emerald-500 rounded-3xl p-10 text-white flex flex-col relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-                      <div className="mb-8 relative z-10">
-                          <h3 className="text-2xl font-bold text-white mb-2">For Collectors</h3>
-                          <p className="text-slate-400 font-medium text-sm">Aggregators & logistics partners</p>
-                      </div>
-                      <ul className="space-y-6 mb-10 flex-1 relative z-10">
-                           {[
-                               "Access to high-volume verified pickups",
-                               "Smart route optimization to save fuel",
-                               "Digital wallet & automated invoicing",
-                               "Growth analytics & fleet management"
-                           ].map((item, i) => (
-                               <li key={i} className="flex items-start gap-3">
-                                   <div className="mt-1 min-w-5 h-5 rounded-full bg-emerald-400 flex items-center justify-center">
-                                       <Check className="h-3 w-3 text-white" />
-                                   </div>
-                                   <span className="text-slate-300 font-medium text-sm leading-relaxed">{item}</span>
-                               </li>
-                           ))}
-                      </ul>
-                      <Link to="/register?role=collector" className="relative z-10 w-full py-4 rounded-xl bg-emerald-400 text-white font-bold text-xs uppercase tracking-widest hover:bg-emerald-300 transition-all text-center shadow-lg shadow-emerald-500/30">
-                          Join as Collector
-                      </Link>
-                  </div>
-              </div>
-          </div>
-      </section>
-
-      {/* YIELD INDEX (Live Rates) */}
-      <section id="market-rates" className="py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-             <div className="bg-emerald-500 rounded-xl p-10 md:p-20 relative overflow-hidden text-left shadow-2xl">
-                  {/* Decorative Elements */}
-                  <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-400/20 rounded-full blur-[100px] -mr-32 -mt-32" />
-                  <img src={FeatureEco} alt="Eco Economy" className="absolute bottom-0 right-0 w-96 h-96 object-contain opacity-20 translate-x-1/4 translate-y-1/4" />
-                  
-                  <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16 md:gap-24">
-                      <div className="lg:w-1/2">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/10 text-emerald-400 text-[9px] font-bold uppercase tracking-[2px] mb-8">
-                            Market Rates
-                          </div>
-                          <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 tracking-tight">Get <span className="text-white/40 font-medium">Full Value.</span></h2>
-                          <p className="text-emerald-100/80 text-sm mb-10 leading-relaxed max-w-md font-medium">
-                              Don't throw away money. Rates change daily. We ensure you get the best market price for your recyclables.
-                          </p>
-                          <Link to="/rates" className="bg-white text-emerald-600 px-8 py-4 rounded-lg font-bold text-[11px] uppercase tracking-widest hover:bg-emerald-50 transition shadow-lg inline-flex items-center gap-2">
-                            Check Prices <ArrowRight className="h-3.5 w-3.5" />
-                          </Link>
-                      </div>
-
-                      <div className="lg:w-1/2 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {rates.length > 0 ? rates.map((rate) => (
-                            <div key={rate._id} className="bg-emerald-400/40 backdrop-blur-md p-6 rounded-lg border border-emerald-300/50 hover:bg-emerald-400/60 transition-all group">
-                                <div className="text-[9px] font-bold text-emerald-200 uppercase tracking-widest mb-2 group-hover:text-white transition-colors">
-                                    {rate.category}
-                                </div>
-                                <div className="flex items-baseline gap-1.5 mb-1">
-                                    <span className="text-2xl font-bold text-white tracking-tight">₹{rate.price}</span>
-                                    <span className="text-[10px] font-bold text-emerald-100/80 uppercase">/{rate.unit}</span>
-                                </div>
-                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter truncate">{rate.name}</div>
+            {/* OPERATIONAL STANDARDS (Features) */}
+            <section id="features" className="py-20">
+                <div className="glass-panel p-8 md:p-12 rounded-3xl">
+                    <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
+                        <div className="max-w-2xl">
+                            <div className="flex items-center gap-2 mb-4">
+                                <Zap className="h-4 w-4 text-primary-400" />
+                                <span className="text-[10px] font-bold uppercase tracking-[2px] text-primary-400">How It Works</span>
                             </div>
-                          )) : (
-                              <div className="col-span-2 text-center py-10">
-                                  <div className="text-[10px] font-bold text-emerald-100/80 uppercase tracking-widest animate-pulse">Synchronizing Global Feed...</div>
-                              </div>
-                          )}
-                      </div>
-                  </div>
-             </div>
-        </div>
-      </section>
-
-      {/* FINAL PROTOCOL CTA */}
-      <section className="py-40 bg-emerald-50/50 border-t border-emerald-100 relative overflow-hidden">
-         <div className="max-w-7xl mx-auto px-6 sm:px-8 text-center relative z-10">
-            <div className="max-w-3xl mx-auto">
-                <h2 className="text-5xl font-bold text-slate-900 mb-8 tracking-tight">Start Selling Today.</h2>
-                <p className="text-base text-slate-600 mb-12 font-medium">Join 12,000+ smart citizens making money from their waste.</p>
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                    <Link to="/register" className="bg-emerald-500 text-white px-10 py-5 rounded-xl font-bold text-[11px] uppercase tracking-[3px] hover:bg-emerald-400 transition shadow-lg shadow-emerald-200">
-                        Register Now
-                    </Link>
-                </div>
-            </div>
-            
-            {/* Background Image Overlay */}
-            <img src={FeatureRecycling} alt="Recycling Tech" className="absolute top-1/2 left-0 -translate-y-1/2 -ml-20 w-80 h-80 object-contain opacity-10 mix-blend-multiply" />
-            <img src={FeatureRecycling} alt="Recycling Tech" className="absolute top-1/2 right-0 -translate-y-1/2 -mr-20 w-80 h-80 object-contain opacity-10 mix-blend-multiply scale-x-[-1]" />
-
-         </div>
-         {/* Background Detail */}
-         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-emerald-200 to-transparent" />
-      </section>
-
-      {/* FOOTER */}
-      <footer className="bg-white py-24 border-t border-emerald-50">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8">
-              <div className="flex flex-col md:flex-row justify-between items-start gap-16">
-                  <div className="max-w-sm">
-                      <div className="flex items-center gap-2 mb-6">
-                        <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-sm">
-                            <Recycle className="h-5 w-5 text-white" />
+                            <h2 className="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Recycling Made Seamless</h2>
+                            <p className="text-white/70 font-medium mt-4 text-base leading-relaxed max-w-xl">A transparent way to manage waste, track your impact, and earn rewards for a cleaner planet.</p>
                         </div>
-                        <span className="text-xl font-semibold text-slate-900 tracking-tight">CleanLink</span>
-                      </div>
-                      <p className="text-slate-600 text-sm leading-relaxed">
-                          Smart waste management for a cleaner city. We connect you with verified recyclers for fast pickup and best prices.
-                      </p>
-                  </div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
-                      <div>
-                          <h4 className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-8">Platform</h4>
-                          <ul className="space-y-4 text-xs font-semibold text-slate-600">
-                              <li><a href="#" className="hover:text-slate-900">For Individuals</a></li>
-                              <li><a href="#" className="hover:text-slate-900">For Collectors</a></li>
-                              <li><a href="#" className="hover:text-slate-900">Live Prices</a></li>
-                          </ul>
-                      </div>
-                      <div>
-                          <h4 className="text-[10px] font-bold text-slate-900 uppercase tracking-widest mb-8">Company</h4>
-                          <ul className="space-y-4 text-xs font-semibold text-slate-600">
-                              <li><a href="#" className="hover:text-slate-900">About Us</a></li>
-                              <li><a href="#" className="hover:text-slate-900">How it Works</a></li>
-                              <li><a href="#" className="hover:text-slate-900">Contact</a></li>
-                          </ul>
-                      </div>
-                  </div>
-              </div>
-              <div className="border-t border-slate-200 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
-                  <p>© 2024 CleanLink. All rights reserved.</p>
-                  <div className="flex gap-6 mt-4 md:mt-0">
-                      <a href="#" className="hover:text-slate-900 transition-colors">Privacy Policy</a>
-                      <a href="#" className="hover:text-slate-900 transition-colors">Terms of Service</a>
-                  </div>
-              </div>
-          </div>
-      </footer>
-    </div>
-  );
+                    </div>
+
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {[
+                            { icon: Truck, title: 'Smart Logistics', desc: 'Optimized routing ensures rapid, carbon-efficient pickups directly from your doorstep.' },
+                            { icon: Coins, title: 'Instant Value', desc: 'Secure blockchain-verified payments deposited immediately after recycling validation.' },
+                            { icon: BarChart3, title: 'Impact Dashboard', desc: 'Visualize your CO2 reduction and waste diversion metrics in real-time.' },
+                            { icon: ShieldCheck, title: 'Verified Network', desc: 'All partners undergo strict compliance and environmental standardized vetting.' },
+                            { icon: Users, title: 'Community Driven', desc: 'Join thousands of environmentally conscious citizens making a measurable difference.' },
+                            { icon: Globe, title: 'Market Transparency', desc: 'Live pricing indexes based on global recycled material commodities.' }
+                        ].map((feature, i) => (
+                            <div key={i} className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary-500/50 transition-all group backdrop-blur-md">
+                                <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 flex items-center justify-center mb-6 group-hover:bg-primary-500 group-hover:border-primary-400 transition-all shadow-glass">
+                                    <feature.icon className="h-6 w-6 text-white" />
+                                </div>
+                                <h3 className="text-lg font-bold text-white mb-3">{feature.title}</h3>
+                                <p className="text-white/60 text-sm font-medium leading-relaxed">{feature.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* BENEFITS COMPARISON */}
+            <section id="benefits" className="py-20">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Two Ecosystems, One Goal.</h2>
+                    <p className="text-white/70 mt-4 max-w-2xl mx-auto">Bridging the gap between conscious generators and professional recyclers.</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-8">
+                    {/* Citizen Benefit Card */}
+                    <div className="glass-panel p-10 md:p-12 rounded-3xl flex flex-col group hover:border-primary-500/50 transition-colors">
+                        <div className="mb-8">
+                            <div className="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-6 border border-primary-500/30">
+                                <Users className="h-6 w-6 text-primary-400" />
+                            </div>
+                            <h3 className="text-3xl font-display font-bold text-white mb-2">For Generators</h3>
+                            <p className="text-white/60 font-medium text-sm">Households, societies & corporate offices</p>
+                        </div>
+                        <ul className="space-y-6 mb-12 flex-1">
+                            {[
+                                "Schedule doorstep pickups in two taps",
+                                "Guaranteed instant digital payments",
+                                "Track carbon offset metrics historically",
+                                "Access to exact market commodity rates"
+                            ].map((item, i) => (
+                                <li key={i} className="flex items-start gap-3">
+                                    <div className="mt-1 min-w-5 h-5 rounded-full bg-primary-500/20 flex items-center justify-center border border-primary-500/30">
+                                        <Check className="h-3 w-3 text-primary-400" />
+                                    </div>
+                                    <span className="text-white/80 font-medium leading-relaxed">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link to="/register" className="w-full py-4 rounded-full bg-white/10 hover:bg-primary-500 text-white font-bold text-sm uppercase tracking-widest transition-all text-center border border-white/20 hover:border-primary-400">
+                            Join as Generator
+                        </Link>
+                    </div>
+
+                    {/* Collector Benefit Card */}
+                    <div className="glass-panel bg-primary-900/40 p-10 md:p-12 rounded-3xl flex flex-col group hover:border-primary-400 transition-colors border-primary-500/30 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                        <div className="mb-8 relative z-10">
+                            <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6 border border-white/20">
+                                <Truck className="h-6 w-6 text-white" />
+                            </div>
+                            <h3 className="text-3xl font-display font-bold text-white mb-2">For Collectors</h3>
+                            <p className="text-white/60 font-medium text-sm">Logistics partners & recycling facilities</p>
+                        </div>
+                        <ul className="space-y-6 mb-12 flex-1 relative z-10">
+                            {[
+                                "Access exclusive high-density pickup zones",
+                                "AI-powered fleet route optimization",
+                                "Automated invoicing & ledger tracking",
+                                "Scale operations with detailed analytics"
+                            ].map((item, i) => (
+                                <li key={i} className="flex items-start gap-3">
+                                    <div className="mt-1 min-w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
+                                        <Check className="h-3 w-3 text-white" />
+                                    </div>
+                                    <span className="text-white/90 font-medium leading-relaxed">{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link to="/register?role=collector" className="relative z-10 w-full py-4 rounded-full bg-primary-500 hover:bg-primary-400 text-white font-bold text-sm uppercase tracking-widest transition-all text-center shadow-lg shadow-primary-500/20">
+                            Partner With Us
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
+            {/* YIELD INDEX (Live Rates) */}
+            <section id="market-rates" className="py-20">
+                <div className="glass-panel p-10 md:p-16 rounded-3xl relative overflow-hidden text-left bg-black/40">
+                    <div className="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+                    <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16 md:gap-24">
+                        <div className="lg:w-1/2">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-primary-300 text-xs font-bold uppercase tracking-widest mb-6">
+                                Live Pricing Engine
+                            </div>
+                            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6 tracking-tight">Maximize Your <span className="text-primary-400">Yield.</span></h2>
+                            <p className="text-white/70 text-base mb-10 leading-relaxed max-w-md">
+                                We index global commodity prices to ensure you always receive maximum value for your materials. Transparent, fair, and instantly updated.
+                            </p>
+                            <Link to="/rates" className="bg-white text-slate-900 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-primary-50 transition shadow-lg inline-flex items-center gap-2">
+                                View Full Index <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+
+                        <div className="lg:w-1/2 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {rates.length > 0 ? rates.map((rate) => (
+                                <div key={rate._id} className="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary-500/50 transition-all">
+                                    <div className="text-[10px] font-bold text-primary-400 uppercase tracking-widest mb-2">
+                                        {rate.category}
+                                    </div>
+                                    <div className="flex items-baseline gap-1.5 mb-2">
+                                        <span className="text-3xl font-display font-bold text-white tracking-tight">₹{rate.price}</span>
+                                        <span className="text-xs font-bold text-white/50 uppercase">/{rate.unit}</span>
+                                    </div>
+                                    <div className="text-xs font-medium text-white/70 tracking-wide truncate">{rate.name}</div>
+                                </div>
+                            )) : (
+                                <div className="col-span-2 text-center py-10">
+                                    <div className="text-[10px] font-bold text-white/50 uppercase tracking-widest animate-pulse">Connecting to live feed...</div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* FOOTER */}
+            <footer className="mt-20 py-12 border-t border-white/10">
+                <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-white/60 text-sm">
+                    <div className="flex items-center gap-2">
+                        <Recycle className="h-5 w-5 text-primary-500" />
+                        <span className="font-display font-semibold text-white tracking-wider">CleanLink</span>
+                    </div>
+                    <p>© 2024 CleanLink Eco-Hub. All right reserved.</p>
+                    <div className="flex gap-6">
+                        <a href="#" className="hover:text-white transition-colors">Privacy</a>
+                        <a href="#" className="hover:text-white transition-colors">Terms</a>
+                        <a href="#" className="hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+            </footer>
+        </PageWrapper>
+    );
 };
 
 export default LandingPage;

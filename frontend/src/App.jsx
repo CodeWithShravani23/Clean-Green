@@ -12,7 +12,6 @@ import Dashboard from './pages/Dashboard';
 import AdminPanel from './pages/AdminPanel';
 import Rates from './pages/Rates';
 import Profile from './pages/Profile';
-import Marketplace from './pages/Marketplace';
 
 // Protected Route Component
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -38,7 +37,7 @@ function App() {
     <AuthProvider>
       <SocketProvider>
         <Router>
-          <div className="min-h-screen bg-slate-50 font-sans">
+          <div className="font-sans text-white">
             <Toaster 
               position="top-center"
               containerStyle={{
@@ -48,12 +47,13 @@ function App() {
               toastOptions={{
                 duration: 5000,
                 style: {
-                  background: '#fff',
-                  color: '#1e293b',
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  backdropFilter: 'blur(16px)',
+                  color: '#fff',
                   padding: '16px 20px',
-                  borderRadius: '12px',
-                  boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.05)',
-                  border: '1px solid #e2e8f0',
+                  borderRadius: '16px',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
                   fontSize: '14px',
                   fontWeight: '500',
                   minWidth: '300px',
@@ -62,13 +62,13 @@ function App() {
                 },
                 success: {
                   iconTheme: {
-                    primary: '#6fbf73',
+                    primary: '#22c55e',
                     secondary: '#fff',
                   },
                   style: {
-                    border: '1px solid #6fbf73',
-                    background: '#f0fdf4',
-                    color: '#166534',
+                    border: '1px solid rgba(34, 197, 94, 0.5)',
+                    background: 'rgba(20, 83, 45, 0.4)',
+                    color: '#fff',
                   },
                 },
                 error: {
@@ -77,9 +77,9 @@ function App() {
                     secondary: '#fff',
                   },
                   style: {
-                    border: '2px solid #ef4444',
-                    background: '#fef2f2',
-                    color: '#991b1b',
+                    border: '1px solid rgba(239, 68, 68, 0.5)',
+                    background: 'rgba(127, 29, 29, 0.4)',
+                    color: '#fff',
                     fontWeight: '600',
                   },
                 },
@@ -91,14 +91,6 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/rates" element={<Rates />} />
-              <Route 
-                path="/shop" 
-                element={
-                  <ProtectedRoute>
-                    <Marketplace />
-                  </ProtectedRoute>
-                } 
-              />
               <Route 
                 path="/dashboard" 
                 element={

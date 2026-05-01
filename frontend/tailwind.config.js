@@ -8,19 +8,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Indian/Eco Palette
         primary: {
           50: '#f0fdf4',
           100: '#dcfce7',
-          // Brand green (hsl(122, 40%, 64%) ≈ #6fbf73)
-          500: '#6fbf73',
-          600: '#5aa760',
-          700: '#4b8f50',
-          900: '#2e5b32',
-        },
-        // Override key emerald shade to match brand green
-        emerald: {
-          500: '#6fbf73',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
         },
         saffron: {
           50: '#fff7ed',
@@ -28,16 +26,15 @@ export default {
           200: '#fed7aa',
           300: '#fdba74',
           400: '#fb923c',
-          500: '#f97316', // Orange
+          500: '#f97316',
           600: '#ea580c',
           700: '#c2410c',
           800: '#9a3412',
           900: '#7c2d12',
         },
-        // Remove Chakra Blue to enforce Green/White theme
         gold: {
           400: '#fbbf24',
-          500: '#f59e0b', // Proper Gold for premium accents
+          500: '#f59e0b',
           600: '#d97706',
         }
       },
@@ -47,11 +44,14 @@ export default {
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+        'glass-heavy': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
         'premium': '0 20px 40px -6px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.04)',
       },
       animation: {
         'blob': 'blob 7s infinite',
         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+        'fade-in': 'fadeIn 0.5s ease-out forwards',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
         blob: {
@@ -63,6 +63,10 @@ export default {
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
         }
       }
     },

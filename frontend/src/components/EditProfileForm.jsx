@@ -101,7 +101,7 @@ const EditProfileForm = ({ onClose }) => {
                         type="text"
                         value={formData.name}
                         onChange={handleChange}
-                        className="pl-10 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500"
+                        className="pl-10 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-gray-900"
                         placeholder="Full Name"
                         required
                     />
@@ -114,7 +114,7 @@ const EditProfileForm = ({ onClose }) => {
                         type="text"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="pl-10 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500"
+                        className="pl-10 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-gray-900"
                         placeholder="Phone Number"
                         required
                     />
@@ -127,7 +127,7 @@ const EditProfileForm = ({ onClose }) => {
                         type="text"
                         value={formData.upiId || ''}
                         onChange={handleChange}
-                        className="pl-12 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500"
+                        className="pl-12 w-full p-2 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-gray-900"
                         placeholder="Google Pay / UPI ID"
                     />
                 </div>

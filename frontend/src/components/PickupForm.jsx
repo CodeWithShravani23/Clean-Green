@@ -123,7 +123,7 @@ const PickupForm = ({ onPickupCreated }) => {
   ];
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden">
+    <div className="bg-white/80 backdrop-blur-md border border-white/50 shadow-xl rounded-3xl overflow-hidden">
       <div className="px-8 pt-8 pb-4">
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight">New Pickup</h2>
           <p className="text-slate-600 text-sm font-medium mt-1">What should we pick up?</p>

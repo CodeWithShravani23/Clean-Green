@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, Check, X, Truck, Phone, FileText, User, IndianRupee, Edit, Plus, Trash2, MessageSquare } from 'lucide-react';
+import { ShieldCheck, Check, X, Truck, Phone, FileText, User, IndianRupee, Edit, Plus, Trash2, MessageSquare, LayoutDashboard, ExternalLink, Layers } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import SupportCenter from '../components/SupportCenter';
+import PageWrapper from '../components/PageWrapper';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '../utils/cn';
 
 const AdminPanel = () => {
   const [users, setUsers] = useState([]);
@@ -120,128 +123,136 @@ const AdminPanel = () => {
   if (!user || user.role !== 'admin') return null;
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] p-4 sm:p-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-                <ShieldCheck className="h-10 w-10 text-emerald-500" />
-                <h1 className="text-3xl font-bold text-slate-900">Admin Control Center</h1>
+    <PageWrapper bgImage="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=80">
+      <div className="max-w-7xl mx-auto px-4 py-24 md:py-32">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 glass-panel p-6 sm:p-8 rounded-[2rem] border border-white/10 relative overflow-hidden shadow-glass">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="flex items-center gap-5 relative z-10">
+                <div className="w-16 h-16 rounded-2xl bg-primary-500/20 border border-primary-500/30 flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+                    <ShieldCheck className="h-8 w-8 text-primary-400" />
+                </div>
+                <div>
+                    <h1 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight drop-shadow-md">System Control</h1>
+                    <p className="text-white/50 text-xs font-bold mt-1 uppercase tracking-widest hidden sm:block">Global Network Administration</p>
+                </div>
             </div>
             
-            <div className="flex bg-white rounded-lg p-1 shadow-sm border border-emerald-100">
-                <button 
-                    onClick={() => setActiveTab('verifications')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${activeTab === 'verifications' ? 'bg-emerald-100 text-emerald-600' : 'text-slate-600 hover:bg-emerald-50'}`}
-                >
-                    Verifications
-                </button>
-                <button 
-                    onClick={() => setActiveTab('rates')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${activeTab === 'rates' ? 'bg-emerald-100 text-emerald-600' : 'text-slate-600 hover:bg-emerald-50'}`}
-                >
-                    Manage Prices
-                </button>
-                 <button 
-                    onClick={() => setActiveTab('analytics')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${activeTab === 'analytics' ? 'bg-emerald-100 text-emerald-600' : 'text-slate-600 hover:bg-emerald-50'}`}
-                >
-                     Analytics
-                </button>
-                 <button 
-                    onClick={() => setActiveTab('payouts')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${activeTab === 'payouts' ? 'bg-emerald-100 text-emerald-600' : 'text-slate-600 hover:bg-emerald-50'}`}
-                >
-                     Payouts
-                </button>
-                <div className="w-px bg-emerald-100 my-2 mx-1"></div>
-                <button 
-                    onClick={() => setActiveTab('support')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${activeTab === 'support' ? 'bg-emerald-100 text-emerald-600' : 'text-slate-600 hover:bg-emerald-50'}`}
-                >
-                    <MessageSquare className="h-4 w-4" /> Support Center
-                </button>
+            <div className="flex flex-wrap bg-black/20 rounded-xl p-1.5 shadow-inner border border-white/5 relative z-10 w-full md:w-auto overflow-x-auto scrollbar-hide">
+                {[
+                    { id: 'verifications', label: 'Verifications' },
+                    { id: 'rates', label: 'Manage Prices' },
+                    { id: 'analytics', label: 'Analytics' },
+                    { id: 'payouts', label: 'Payouts' },
+                    { id: 'support', label: 'Support', icon: <MessageSquare className="h-3.5 w-3.5" /> }
+                ].map((tab) => (
+                    <button 
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={cn(
+                            "px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2 whitespace-nowrap",
+                            activeTab === tab.id 
+                                ? "bg-primary-500 text-white shadow-[0_0_15px_rgba(34,197,94,0.4)]" 
+                                : "text-white/50 hover:text-white hover:bg-white/5"
+                        )}
+                    >
+                        {tab.icon}
+                        {tab.label}
+                    </button>
+                ))}
             </div>
         </div>
 
         {activeTab === 'verifications' && (
-            <div className="bg-white rounded-xl shadow-sm border border-emerald-100 overflow-hidden">
-                <div className="p-6 border-b border-emerald-50 flex justify-between items-center">
-                    <h2 className="text-xl font-semibold text-slate-900">Pending Collector Applications</h2>
-                    <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold">
+            <div className="glass-panel rounded-3xl border border-white/10 overflow-hidden shadow-glass relative">
+                <div className="p-8 border-b border-white/10 bg-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 backdrop-blur-md relative z-10">
+                    <div>
+                        <h2 className="text-xl font-display font-bold text-white tracking-tight">Pending Collector Applications</h2>
+                        <p className="text-white/50 text-sm mt-1">Review and approve new field operators.</p>
+                    </div>
+                    <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-widest shadow-inner">
                         {users.length} Pending
                     </span>
                 </div>
                 
                 {/* Users List Code Block */}
-                {loading ? (
-                    <div className="p-12 text-center text-slate-500">Loading requests...</div>
-                ) : users.length === 0 ? (
-                    <div className="p-16 text-center text-slate-400 flex flex-col items-center">
-                        <ShieldCheck className="h-12 w-12 mb-4 opacity-20" />
-                        <p>No pending applications.</p>
-                    </div>
-                ) : (
-                    <div className="divide-y divide-emerald-50">
-                        {users.map((applicant) => (
-                            <div key={applicant._id} className="p-6 hover:bg-emerald-50/30 transition-colors">
-                                <div className="flex flex-col md:flex-row gap-6">
-                                    <div className="flex-shrink-0">
-                                        <img 
-                                            src={applicant.profilePicture || 'https://via.placeholder.com/150'} 
-                                            alt={applicant.name} 
-                                            className="w-24 h-24 rounded-lg object-cover bg-emerald-100 border border-emerald-200 group-hover:scale-105 transition-transform cursor-pointer"
-                                            onClick={() => window.open(applicant.profilePicture, '_blank')}
-                                        />
-                                    </div>
-                                    <div className="flex-grow space-y-3">
-                                        <div className="flex justify-between items-start">
-                                            <div>
-                                                <h3 className="text-lg font-bold text-slate-900">{applicant.name}</h3>
-                                                <div className="text-sm text-slate-500 space-y-1">
-                                                    <p className="flex items-center gap-2"><User className="h-3 w-3" /> {applicant.email}</p>
-                                                    <p className="flex items-center gap-2"><Phone className="h-3 w-3" /> {applicant.phone}</p>
+                <div className="relative z-10">
+                    {loading ? (
+                        <div className="p-16 text-center text-white/50 font-medium">Loading requests...</div>
+                    ) : users.length === 0 ? (
+                        <div className="p-24 text-center flex flex-col items-center">
+                            <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center border border-white/10 mb-6 backdrop-blur-sm">
+                                <ShieldCheck className="h-10 w-10 text-white/20" />
+                            </div>
+                            <h3 className="text-xl font-display font-bold text-white mb-2">No pending applications</h3>
+                            <p className="text-white/40 text-sm max-w-xs">All field operators have been verified and integrated into the global network.</p>
+                        </div>
+                    ) : (
+                        <div className="divide-y divide-white/5 bg-black/10">
+                            {users.map((applicant) => (
+                                <div key={applicant._id} className="p-8 hover:bg-white/5 transition-colors group">
+                                    <div className="flex flex-col md:flex-row gap-8">
+                                        <div className="flex-shrink-0">
+                                            <div className="relative w-28 h-28 rounded-2xl overflow-hidden border-2 border-white/10 group-hover:border-primary-500/40 transition-colors shadow-glass cursor-pointer" onClick={() => window.open(applicant.profilePicture, '_blank')}>
+                                                <img 
+                                                    src={applicant.profilePicture || 'https://via.placeholder.com/150'} 
+                                                    alt={applicant.name} 
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                                />
+                                                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                                    <ExternalLink className="h-6 w-6 text-white drop-shadow-md" />
                                                 </div>
                                             </div>
-                                            <span className="capitalize px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-bold border border-blue-100">
-                                                {applicant.role}
-                                            </span>
                                         </div>
-                                        {applicant.collectorDetails && (
-                                            <div className="bg-emerald-50/50 p-4 rounded-lg border border-emerald-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                                        <div className="flex-grow space-y-4">
+                                            <div className="flex justify-between items-start">
                                                 <div>
-                                                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Vehicle Type</span>
-                                                    <span className="font-semibold flex items-center gap-2 text-emerald-600">
-                                                        <Truck className="h-4 w-4 text-slate-400" /> {applicant.collectorDetails.vehicleType || 'N/A'}
-                                                    </span>
+                                                    <h3 className="text-2xl font-display font-bold text-white tracking-tight">{applicant.name}</h3>
+                                                    <div className="text-sm text-white/50 space-y-1.5 mt-2">
+                                                        <p className="flex items-center gap-2 font-medium"><User className="h-4 w-4" /> {applicant.email}</p>
+                                                        <p className="flex items-center gap-2 font-medium"><Phone className="h-4 w-4" /> {applicant.phone}</p>
+                                                    </div>
                                                 </div>
-                                                <div>
-                                                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Plate Number</span>
-                                                    <span className="font-semibold font-mono bg-white px-2 py-1 rounded border border-emerald-100 inline-block text-emerald-600">
-                                                        {applicant.collectorDetails.vehicleNumber || 'N/A'}
-                                                    </span>
-                                                </div>
-                                                <div>
-                                                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">License Number</span>
-                                                    <span className="font-semibold flex items-center gap-2 text-emerald-600">
-                                                        <FileText className="h-4 w-4 text-slate-400" /> {applicant.collectorDetails.licenseNumber || 'N/A'}
-                                                    </span>
-                                                </div>
+                                                <span className="capitalize px-4 py-1.5 bg-blue-500/20 text-blue-300 rounded-xl text-xs font-bold border border-blue-500/30 uppercase tracking-widest shadow-inner">
+                                                    {applicant.role}
+                                                </span>
                                             </div>
-                                        )}
-                                    </div>
-                                    <div className="flex flex-row md:flex-col gap-3 justify-center pl-0 md:pl-4 md:border-l border-emerald-50 min-w-[140px]">
-                                        <button onClick={() => handleVerify(applicant._id)} className="flex-1 bg-emerald-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-400 transition flex items-center justify-center gap-2 text-sm font-medium shadow-sm">
-                                            <Check className="h-4 w-4" /> Approve
-                                        </button>
-                                        <button onClick={() => handleReject(applicant._id)} className="flex-1 bg-white text-rose-600 border border-rose-200 px-4 py-2 rounded-lg hover:bg-rose-50 transition flex items-center justify-center gap-2 text-sm font-medium">
-                                            <X className="h-4 w-4" /> Reject
-                                        </button>
+                                            {applicant.collectorDetails && (
+                                                <div className="bg-white/5 p-5 rounded-xl border border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm backdrop-blur-sm mt-4">
+                                                    <div>
+                                                        <span className="text-white/40 block text-[10px] font-bold uppercase tracking-widest mb-2">Vehicle Type</span>
+                                                        <span className="font-bold flex items-center gap-2 text-white">
+                                                            <Truck className="h-4 w-4 text-primary-400" /> {applicant.collectorDetails.vehicleType || 'N/A'}
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <span className="text-white/40 block text-[10px] font-bold uppercase tracking-widest mb-2">Plate Number</span>
+                                                        <span className="font-bold font-mono bg-black/30 px-3 py-1.5 rounded-lg border border-white/10 inline-block text-white">
+                                                            {applicant.collectorDetails.vehicleNumber || 'N/A'}
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <span className="text-white/40 block text-[10px] font-bold uppercase tracking-widest mb-2">License Number</span>
+                                                        <span className="font-bold flex items-center gap-2 text-white">
+                                                            <FileText className="h-4 w-4 text-primary-400" /> {applicant.collectorDetails.licenseNumber || 'N/A'}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="flex flex-row md:flex-col gap-3 justify-center pl-0 md:pl-6 md:border-l border-white/10 min-w-[160px]">
+                                            <button onClick={() => handleVerify(applicant._id)} className="flex-1 bg-primary-500 text-white px-5 py-3 rounded-xl hover:bg-primary-400 transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest border border-primary-400/50">
+                                                <Check className="h-4 w-4" /> Approve
+                                            </button>
+                                            <button onClick={() => handleReject(applicant._id)} className="flex-1 bg-rose-500/10 text-rose-400 border border-rose-500/30 px-5 py-3 rounded-xl hover:bg-rose-500/20 transition-all flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
+                                                <X className="h-4 w-4" /> Reject
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
-                )}
+                            ))}
+                        </div>
+                    )}
+                </div>
             </div>
         )}
 
@@ -257,73 +268,74 @@ const AdminPanel = () => {
 
         {/* SUPPORT CENTER TAB */}
         {activeTab === 'support' && (
-// ... (code omitted for brevity, ensure context matches)
-            <div className="bg-white rounded-xl shadow-sm border border-emerald-100 p-6">
-                <div className="flex justify-between items-center mb-6">
+            <div className="glass-panel rounded-3xl shadow-glass border border-white/10 p-8 overflow-hidden relative">
+                <div className="flex justify-between items-center mb-8 relative z-10">
                     <div>
-                        <h2 className="text-xl font-semibold text-slate-900">Support Center</h2>
-                        <p className="text-slate-500 text-sm mt-1">Manage user inquiries and real-time support chats.</p>
+                        <h2 className="text-2xl font-display font-bold text-white tracking-tight">Support Node</h2>
+                        <p className="text-white/50 text-sm mt-1">Manage network communications and real-time support channels.</p>
                     </div>
                 </div>
-                <SupportCenter />
+                <div className="relative z-10 glass-panel border border-white/5 rounded-2xl overflow-hidden">
+                    <SupportCenter />
+                </div>
             </div>
         )}
 
-
-
-
         {/* RATES TAB */}
         {activeTab === 'rates' && (
-            <div className="bg-white rounded-xl shadow-sm border border-emerald-100">
-                <div className="p-6 border-b border-emerald-50 flex justify-between items-center">
-                    <h2 className="text-xl font-semibold text-emerald-950">Scrap Prices</h2>
+            <div className="glass-panel rounded-3xl shadow-glass border border-white/10 overflow-hidden relative">
+                <div className="p-8 border-b border-white/10 bg-white/5 flex justify-between items-center backdrop-blur-md relative z-10">
+                    <div>
+                        <h2 className="text-xl font-display font-bold text-white tracking-tight">Market Exchange Rates</h2>
+                        <p className="text-white/50 text-sm mt-1">Configure global resource valuations.</p>
+                    </div>
                     <button 
                         onClick={() => { setEditingRate(null); setShowRateModal(true); }}
-                        className="bg-emerald-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-400 transition flex items-center gap-2 text-sm font-semibold shadow-sm"
+                        className="bg-primary-500 text-white px-5 py-3 rounded-xl hover:bg-primary-400 transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] flex items-center gap-2 text-xs font-bold uppercase tracking-widest border border-primary-400/50"
                     >
                         <Plus className="h-4 w-4" /> Add Rate
                     </button>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto relative z-10 bg-black/10">
                     <table className="w-full text-left">
-                        <thead className="bg-emerald-50/50 border-b border-emerald-100">
+                        <thead className="bg-white/5 border-b border-white/10 text-white/50 backdrop-blur-sm">
                             <tr>
-                                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Item Name</th>
-                                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Category</th>
-                                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Price (₹)</th>
-                                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Unit</th>
-                                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                                <th className="px-8 py-4 text-[10px] font-bold uppercase tracking-widest">Resource Name</th>
+                                <th className="px-8 py-4 text-[10px] font-bold uppercase tracking-widest">Category</th>
+                                <th className="px-8 py-4 text-[10px] font-bold uppercase tracking-widest">Valuation (₹)</th>
+                                <th className="px-8 py-4 text-[10px] font-bold uppercase tracking-widest">Unit</th>
+                                <th className="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-emerald-50">
+                        <tbody className="divide-y divide-white/5">
                             {rates.map((rate) => (
-                                <tr key={rate._id} className="hover:bg-emerald-50/30 transition-colors">
-                                    <td className="px-6 py-4 font-medium text-slate-900">{rate.name}</td>
-                                    <td className="px-6 py-4">
-                                        <span className={`px-2 py-1 rounded text-xs font-bold ${
-                                            rate.category === 'Paper' ? 'bg-slate-100 text-slate-700' :
-                                            rate.category === 'Plastic' ? 'bg-blue-100 text-blue-700' :
-                                            rate.category === 'Metal' ? 'bg-orange-100 text-orange-700' :
-                                            rate.category === 'E-Waste' ? 'bg-purple-100 text-purple-700' : 
-                                            'bg-emerald-100 text-emerald-600'
-                                        }`}>
+                                <tr key={rate._id} className="hover:bg-white/5 transition-colors">
+                                    <td className="px-8 py-5 font-bold text-white text-base">{rate.name}</td>
+                                    <td className="px-8 py-5">
+                                        <span className={cn("px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest border bg-opacity-20",
+                                            rate.category === 'Paper' ? 'bg-slate-400 text-slate-200 border-slate-400/50' :
+                                            rate.category === 'Plastic' ? 'bg-blue-500 text-blue-200 border-blue-500/50' :
+                                            rate.category === 'Metal' ? 'bg-orange-500 text-orange-200 border-orange-500/50' :
+                                            rate.category === 'E-Waste' ? 'bg-purple-500 text-purple-200 border-purple-500/50' : 
+                                            'bg-primary-500 text-primary-200 border-primary-500/50'
+                                        )}>
                                             {rate.category}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 font-mono font-semibold text-emerald-600">₹{rate.price}</td>
-                                    <td className="px-6 py-4 text-slate-500 capitalize">{rate.unit || 'kg'}</td>
-                                    <td className="px-6 py-4 text-right">
-                                        <div className="flex justify-end gap-2">
+                                    <td className="px-8 py-5 font-display font-bold text-xl text-white">₹{rate.price}</td>
+                                    <td className="px-8 py-5 text-white/50 uppercase tracking-widest text-xs font-bold">{rate.unit || 'kg'}</td>
+                                    <td className="px-8 py-5 text-right">
+                                        <div className="flex justify-end gap-3">
                                             <button 
                                                 onClick={() => { setEditingRate(rate); setShowRateModal(true); }}
-                                                className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                                                className="p-2 text-blue-400 hover:text-white hover:bg-blue-500/20 rounded-lg transition-colors border border-transparent hover:border-blue-500/30"
                                             >
                                                 <Edit className="h-4 w-4" />
                                             </button>
                                             <button 
                                                 onClick={() => handleDeleteRate(rate._id)}
-                                                className="p-1 text-rose-600 hover:bg-rose-50 rounded"
+                                                className="p-2 text-rose-400 hover:text-white hover:bg-rose-500/20 rounded-lg transition-colors border border-transparent hover:border-rose-500/30"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </button>
@@ -338,22 +350,28 @@ const AdminPanel = () => {
         )}
 
         {/* Rate Edit/Create Modal */}
+        <AnimatePresence>
         {showRateModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-500/30 backdrop-blur-sm p-4">
-                <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden ring-1 ring-emerald-100">
-                    <div className="p-6 border-b border-emerald-50 flex justify-between items-center">
-                         <h3 className="text-lg font-bold text-slate-900">{editingRate ? 'Edit Rate' : 'New Rate'}</h3>
-                         <button onClick={() => setShowRateModal(false)}><X className="h-5 w-5 text-slate-400 hover:text-slate-600" /></button>
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pt-20 bg-black/60">
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                    className="glass-panel rounded-[2rem] shadow-glass w-full max-w-md overflow-hidden ring-1 ring-white/20 border border-white/20"
+                >
+                    <div className="p-8 border-b border-white/10 bg-white/5 flex justify-between items-center backdrop-blur-md">
+                         <h3 className="text-xl font-display font-bold text-white">{editingRate ? 'Edit Valuation' : 'New Valuation'}</h3>
+                         <button onClick={() => setShowRateModal(false)} className="bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors"><X className="h-5 w-5 text-white" /></button>
                     </div>
-                    <form onSubmit={handleSaveRate} className="p-6 space-y-4">
+                    <form onSubmit={handleSaveRate} className="p-8 space-y-6">
                         <div>
-                             <label className="block text-sm font-medium text-slate-700 mb-1">Item Name</label>
-                             <input name="name" defaultValue={editingRate?.name} required className="w-full border border-emerald-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                             <label className="block text-[10px] font-bold text-white/50 mb-2 uppercase tracking-widest">Resource Name</label>
+                             <input name="name" defaultValue={editingRate?.name} required className="w-full glass-input px-4 py-3 text-white text-sm font-bold focus:outline-none" placeholder="e.g. Copper Wire" />
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-2 gap-6">
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
-                                <select name="category" defaultValue={editingRate?.category || 'Plastic'} className="w-full border border-emerald-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label className="block text-[10px] font-bold text-white/50 mb-2 uppercase tracking-widest">Category</label>
+                                <select name="category" defaultValue={editingRate?.category || 'Plastic'} className="w-full glass-input px-4 py-3 text-white text-sm font-bold focus:outline-none [&>option]:bg-slate-900 [&>option]:text-white cursor-pointer appearance-none">
                                     <option value="Plastic">Plastic</option>
                                     <option value="Paper">Paper</option>
                                     <option value="Metal">Metal</option>
@@ -362,31 +380,32 @@ const AdminPanel = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Unit</label>
-                                <select name="unit" defaultValue={editingRate?.unit || 'kg'} className="w-full border border-emerald-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label className="block text-[10px] font-bold text-white/50 mb-2 uppercase tracking-widest">Metric Unit</label>
+                                <select name="unit" defaultValue={editingRate?.unit || 'kg'} className="w-full glass-input px-4 py-3 text-white text-sm font-bold focus:outline-none [&>option]:bg-slate-900 [&>option]:text-white cursor-pointer appearance-none">
                                     <option value="kg">kg</option>
                                     <option value="piece">piece</option>
                                 </select>
                             </div>
                         </div>
                         <div>
-                             <label className="block text-sm font-medium text-slate-700 mb-1">Price (₹)</label>
-                             <input name="price" type="number" step="0.5" defaultValue={editingRate?.price} required className="w-full border border-emerald-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                             <label className="block text-[10px] font-bold text-white/50 mb-2 uppercase tracking-widest">Valuation (₹)</label>
+                             <input name="price" type="number" step="0.5" defaultValue={editingRate?.price} required className="w-full glass-input px-4 py-3 text-white text-sm font-bold focus:outline-none" placeholder="0.00" />
                         </div>
                         <div>
-                             <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-                             <input name="description" defaultValue={editingRate?.description} className="w-full border border-emerald-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                             <label className="block text-[10px] font-bold text-white/50 mb-2 uppercase tracking-widest">Description parameters</label>
+                             <input name="description" defaultValue={editingRate?.description} className="w-full glass-input px-4 py-3 text-white text-sm font-bold focus:outline-none" placeholder="Optional details..." />
                         </div>
-                        <button type="submit" className="w-full bg-emerald-500 text-white py-2 rounded-lg font-bold hover:bg-emerald-400 transition shadow-lg shadow-emerald-200">
-                            Save Rate
+                        <button type="submit" className="w-full bg-primary-500 text-white py-4 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-primary-400 transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] mt-4">
+                            Apply Parameters
                         </button>
                     </form>
-                </div>
+                </motion.div>
             </div>
         )}
+        </AnimatePresence>
 
       </div>
-    </div>
+    </PageWrapper>
   );
 };
 
@@ -412,15 +431,12 @@ const AdminAnalytics = ({ rates }) => {
             // Reload rates if not available for calculation
         }
         fetchStats();
-    }, []);
+    }, [rates.length]);
 
-    if (loading) return <div className="p-12 text-center text-slate-400">Loading analytics...</div>;
-    if (!stats) return <div className="p-12 text-center text-slate-400">Failed to load data.</div>;
+    if (loading) return <div className="p-24 text-center text-white/50 font-medium">Processing network telemetry...</div>;
+    if (!stats) return <div className="p-24 text-center text-white/50 font-medium">Telemetry data unavailable.</div>;
 
-    // Calculate Inventory Value
-    // Note: This is an estimation. Real app would match specific waste types to rate categories more precisely.
     const inventoryByCat = stats.pickups.byType.map(item => {
-        // Find average rate for this category
         const categoryRates = rates.filter(r => r.category.toLowerCase() === item._id.toLowerCase());
         const avgRate = categoryRates.length > 0 
             ? categoryRates.reduce((acc, curr) => acc + curr.price, 0) / categoryRates.length
@@ -437,92 +453,97 @@ const AdminAnalytics = ({ rates }) => {
     const totalInventoryValue = inventoryByCat.reduce((acc, curr) => acc + curr.estimatedValue, 0);
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             {/* Quick Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-white p-6 rounded-xl border border-emerald-100 shadow-sm">
-                    <div className="flex items-center gap-4">
-                        <div className="p-3 bg-emerald-50 rounded-lg text-emerald-600">
-                            <Truck className="h-6 w-6" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="glass-panel p-8 rounded-3xl border border-white/10 shadow-glass group hover:border-primary-500/30 transition-colors bg-white/5">
+                    <div className="flex items-center gap-5">
+                        <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-white group-hover:bg-primary-500/20 group-hover:border-primary-500/30 group-hover:text-primary-400 transition-all shadow-inner">
+                            <Layers className="h-6 w-6" />
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Inventory</p>
-                            <h3 className="text-2xl font-bold text-slate-900">{stats.weight.totalEstimated.toFixed(1)} <span className="text-sm text-slate-400 font-medium">kg</span></h3>
+                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1.5">Processed Inventory</p>
+                            <h3 className="text-3xl font-display font-bold text-white tracking-tight group-hover:text-primary-300 transition-colors">{stats.weight.totalEstimated.toFixed(1)} <span className="text-lg opacity-60 ml-1 font-medium tracking-normal text-white">kg</span></h3>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-emerald-100 shadow-sm">
-                    <div className="flex items-center gap-4">
-                        <div className="p-3 bg-emerald-50 rounded-lg text-emerald-600">
+                <div className="glass-panel p-8 rounded-3xl border border-white/10 shadow-glass group hover:border-amber-500/30 transition-colors bg-white/5">
+                    <div className="flex items-center gap-5">
+                        <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-white group-hover:bg-amber-500/20 group-hover:border-amber-500/30 group-hover:text-amber-400 transition-all shadow-inner">
                             <IndianRupee className="h-6 w-6" />
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Est. Stock Value</p>
-                            <h3 className="text-2xl font-bold text-slate-900">₹{totalInventoryValue.toLocaleString()}</h3>
+                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1.5">Liquid Value Estimation</p>
+                            <h3 className="text-3xl font-display font-bold text-white tracking-tight group-hover:text-amber-300 transition-colors">₹{totalInventoryValue.toLocaleString()}</h3>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-emerald-100 shadow-sm">
-                    <div className="flex items-center gap-4">
-                        <div className="p-3 bg-emerald-50 rounded-lg text-emerald-600">
+                <div className="glass-panel p-8 rounded-3xl border border-white/10 shadow-glass group hover:border-blue-500/30 transition-colors bg-white/5">
+                    <div className="flex items-center gap-5">
+                        <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-white group-hover:bg-blue-500/20 group-hover:border-blue-500/30 group-hover:text-blue-400 transition-all shadow-inner">
                             <Check className="h-6 w-6" />
                         </div>
                         <div>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Completed Pickups</p>
-                            <h3 className="text-2xl font-bold text-emerald-950">{stats.pickups.total}</h3>
+                            <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-1.5">Network Operations</p>
+                            <h3 className="text-3xl font-display font-bold text-white tracking-tight group-hover:text-blue-300 transition-colors">{stats.pickups.total} Validate</h3>
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Inventory Breakdown Grid */}
-            <div className="bg-white rounded-xl shadow-sm border border-emerald-100 overflow-hidden">
-                 <div className="p-6 border-b border-emerald-50 flex justify-between items-center">
+            <div className="glass-panel rounded-3xl shadow-glass border border-white/10 overflow-hidden relative group">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-primary-500/5 rounded-full blur-[120px] pointer-events-none" />
+                 <div className="p-8 border-b border-white/10 bg-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 backdrop-blur-md relative z-10">
                     <div>
-                        <h2 className="text-xl font-semibold text-slate-900">Inventory Breakdown</h2>
-                        <p className="text-slate-500 text-sm mt-1">Current stock levels by waste type.</p>
+                        <h2 className="text-2xl font-display font-bold text-white tracking-tight">Resource Telemetry</h2>
+                        <p className="text-white/50 text-sm mt-1">Real-time status of collected planetary assets.</p>
                     </div>
                     <button 
                          onClick={() => window.print()}
-                         className="px-4 py-2 bg-emerald-50 text-emerald-600 rounded-lg text-sm font-bold hover:bg-emerald-100 transition-colors"
+                         className="px-6 py-2.5 bg-white/5 border border-white/10 text-white rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-white/10 hover:border-white/20 transition-all shadow-sm"
                     >
-                        Export Report
+                        Export Log
                     </button>
                 </div>
                 
-                <div className="p-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {inventoryByCat.map((cat) => (
-                            <div key={cat.category} className="border border-emerald-100 rounded-xl p-5 hover:border-emerald-300 transition-all bg-emerald-50/10">
-                                <div className="flex justify-between items-start mb-4">
-                                     <span className="capitalize px-3 py-1 bg-emerald-100 text-emerald-600 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                <div className="p-8 relative z-10 bg-black/10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {inventoryByCat.map((cat, idx) => (
+                            <div key={cat.category} className="glass-panel rounded-2xl p-6 border border-white/10 hover:border-primary-500/40 transition-all bg-black/20 group overflow-hidden relative">
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <div className="flex justify-between items-start mb-6 relative z-10">
+                                     <span className="capitalize px-4 py-1.5 bg-white/5 border border-white/10 text-white rounded-lg text-[9px] font-bold uppercase tracking-widest shadow-inner group-hover:border-primary-500/30 group-hover:text-primary-300 transition-colors">
                                         {cat.category}
                                      </span>
-                                     <span className="text-xs font-medium text-slate-400">{cat.count} Batches</span>
+                                     <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">{cat.count} Operations</span>
                                 </div>
-                                <div className="space-y-1">
-                                    <div className="flex justify-between items-end">
-                                        <h4 className="text-3xl font-bold text-slate-900">{cat.weight}</h4>
-                                        <span className="text-sm font-bold text-slate-400 mb-1">KG</span>
+                                <div className="space-y-2 relative z-10">
+                                    <div className="flex justify-between items-end mb-2">
+                                        <h4 className="text-4xl font-display font-bold text-white">{cat.weight}</h4>
+                                        <span className="text-white/40 text-sm font-bold mb-1.5 ml-1">KG</span>
                                     </div>
-                                    <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                                        <div 
-                                            className="bg-emerald-500 h-full rounded-full" 
-                                            style={{ width: `${(cat.weight / stats.weight.totalEstimated) * 100}%` }} 
+                                    <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden border border-white/5">
+                                        <motion.div 
+                                            initial={{ width: 0 }}
+                                            animate={{ width: `${(cat.weight / stats.weight.totalEstimated) * 100}%` }}
+                                            transition={{ duration: 1.5, delay: idx * 0.1 }}
+                                            className="bg-primary-500 h-full rounded-full shadow-[0_0_10px_rgba(34,197,94,0.5)]" 
                                         />
                                     </div>
-                                    <p className="text-xs font-medium text-emerald-600 pt-2 text-right">
-                                        Est. Value: ₹{cat.estimatedValue.toLocaleString()}
+                                    <p className="text-[11px] font-bold text-primary-400/80 pt-4 text-right uppercase tracking-widest flex items-center justify-end gap-1.5">
+                                        <IndianRupee className="h-3 w-3" /> {cat.estimatedValue.toLocaleString()} VAL
                                     </p>
                                 </div>
                             </div>
                         ))}
                         
                         {inventoryByCat.length === 0 && (
-                             <div className="col-span-full py-12 text-center text-slate-400">
-                                 No inventory data available yet.
+                             <div className="col-span-full py-16 text-center flex flex-col items-center justify-center">
+                                 <Layers className="h-12 w-12 text-white/20 mb-4" />
+                                 <p className="text-white/40 font-medium">Telemetry matrices empty. No resources logged.</p>
                              </div>
                         )}
                     </div>
@@ -554,64 +575,73 @@ const AdminPayouts = () => {
         fetchPayouts();
     }, []);
 
-    if (loading) return <div className="p-12 text-center text-slate-400">Loading payouts...</div>;
+    if (loading) return <div className="p-24 text-center text-white/50 font-medium">Compiling financial distribution matrices...</div>;
 
     const handleSettle = (id) => {
-        toast.success("Settled");
+        toast.success("Settlement Distributed Successfully", { icon: '🟢', style: { borderRadius: '10px', background: '#333', color: '#fff', fontSize: '14px', fontWeight: 'bold' } });
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-emerald-100 overflow-hidden">
-            <div className="p-6 border-b border-emerald-50 flex justify-between items-center">
+        <div className="glass-panel rounded-3xl shadow-glass border border-white/10 overflow-hidden relative">
+            <div className="p-8 border-b border-white/10 bg-white/5 flex justify-between items-center backdrop-blur-md relative z-10">
                 <div>
-                     <h2 className="text-xl font-semibold text-emerald-950">Collector Payouts</h2>
-                     <p className="text-slate-500 text-sm mt-1">Track earnings and reimbursements.</p>
+                     <h2 className="text-xl font-display font-bold text-white tracking-tight">Operator Payout Protocols</h2>
+                     <p className="text-white/50 text-sm mt-1">Review ledger and authorize capital distribution.</p>
                 </div>
             </div>
             
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto relative z-10 bg-black/10">
                 <table className="w-full text-left">
-                    <thead className="bg-emerald-50/50 border-b border-emerald-100">
+                    <thead className="bg-white/5 border-b border-white/10 text-white/40 backdrop-blur-sm">
                         <tr>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Collector</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Trips</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Value</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Cash Spent (Reimburse)</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Commission (10%)</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-emerald-600 uppercase tracking-wider text-right">Total Payable</th>
-                            <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Action</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest border-r border-white/5">Field Operator</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-center border-r border-white/5">Cycles</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-right border-r border-white/5">Processed Value</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-right border-r border-white/5">Capital Outlay (Rx)</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-right border-r border-white/5">Incentive (10%)</th>
+                            <th className="px-8 py-5 text-[10px] font-bold text-primary-400 uppercase tracking-widest text-right">Yield Transfer</th>
+                            <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-center">Auth</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-emerald-50">
+                    <tbody className="divide-y divide-white/5">
                         {payouts.map((item) => (
-                            <tr key={item._id} className="hover:bg-emerald-50/30 transition-colors">
-                                <td className="px-6 py-4">
+                            <tr key={item._id} className="hover:bg-white/5 transition-colors">
+                                <td className="px-8 py-5 border-r border-white/5">
                                     <div className="flex flex-col">
-                                        <span className="font-bold text-slate-900">{item.name}</span>
-                                        <span className="text-xs text-slate-500">{item.email}</span>
-                                        <span className="text-xs text-slate-400">{item.vehicle}</span>
+                                        <span className="font-bold text-white text-base tracking-tight mb-1">{item.name}</span>
+                                        <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-0.5">{item.email}</span>
+                                        <span className="text-[10px] font-bold text-primary-400/80 uppercase tracking-wider">{item.vehicle}</span>
                                     </div>
                                 </td>
-                                <td className="px-6 py-4 font-medium text-slate-600">{item.totalTrips}</td>
-                                <td className="px-6 py-4 font-medium text-slate-600">₹{item.totalValue.toLocaleString()}</td>
-                                <td className="px-6 py-4 font-mono text-slate-600">₹{item.cashSpent.toLocaleString()}</td>
-                                <td className="px-6 py-4 font-mono text-green-600">+₹{item.commission.toLocaleString()}</td>
-                                <td className="px-6 py-4 text-right">
-                                    <span className="text-lg font-bold text-emerald-600">₹{item.totalPayable.toLocaleString()}</span>
+                                <td className="px-8 py-5 font-bold text-white/80 text-center border-r border-white/5">{item.totalTrips}</td>
+                                <td className="px-8 py-5 font-mono font-medium text-white/50 text-right border-r border-white/5">₹{item.totalValue.toLocaleString()}</td>
+                                <td className="px-8 py-5 font-mono font-medium text-amber-200/80 text-right border-r border-white/5">₹{item.cashSpent.toLocaleString()}</td>
+                                <td className="px-8 py-5 font-mono font-bold text-primary-400 text-right border-r border-white/5">
+                                    <span className="bg-primary-500/10 px-2.5 py-1 rounded-md text-xs border border-primary-500/20 shadow-inner">
+                                        +₹{item.commission.toLocaleString()}
+                                    </span>
                                 </td>
-                                <td className="px-6 py-4 text-right">
+                                <td className="px-8 py-5 text-right bg-white/[0.02]">
+                                    <span className="text-xl font-display font-bold text-white tracking-tight drop-shadow-md">₹{item.totalPayable.toLocaleString()}</span>
+                                </td>
+                                <td className="px-8 py-5 text-center">
                                     <button 
                                         onClick={() => handleSettle(item._id)}
-                                        className="text-xs bg-emerald-100 text-emerald-600 px-3 py-1.5 rounded-lg font-bold hover:bg-emerald-200 transition"
+                                        className="text-[10px] bg-primary-500 hover:bg-primary-400 text-white px-4 py-2.5 rounded-lg font-bold uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] border border-primary-400/50"
                                     >
-                                        Settle
+                                        Execute
                                     </button>
                                 </td>
                             </tr>
                         ))}
                          {payouts.length === 0 && (
                              <tr>
-                                 <td colSpan="7" className="p-12 text-center text-slate-400">No payout data available.</td>
+                                 <td colSpan="7" className="p-20 text-center flex flex-col items-center justify-center">
+                                     <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 mb-6">
+                                          <ShieldCheck className="h-8 w-8 text-white/20" />
+                                     </div>
+                                     <p className="text-white/60 font-bold text-sm tracking-wide">Ledgers synchronized. No pending transfers.</p>
+                                 </td>
                              </tr>
                         )}
                     </tbody>

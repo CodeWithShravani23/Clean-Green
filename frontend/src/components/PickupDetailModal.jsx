@@ -215,7 +215,7 @@ const PickupDetailModal = ({ pickup, onClose, onAccept, processingId, onStatusUp
                                         min="0.1"
                                         step="0.1"
                                         required
-                                        className="w-full bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl px-5 py-4 text-xl font-bold transition-all outline-none"
+                                        className="w-full bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl px-5 py-4 text-xl font-bold text-slate-900 transition-all outline-none"
                                         placeholder="0.00"
                                     />
                                     <div className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-300 font-bold uppercase tracking-widest pointer-events-none text-xs">

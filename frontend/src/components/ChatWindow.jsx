@@ -103,14 +103,14 @@ const ChatWindow = ({ pickupId, isSupport = false, supportUserId, onClose, mode 
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={!isInline ? { opacity: 0, scale: 0.95, y: 20 } : { opacity: 1 }}
       className={cn(
-        "bg-white flex flex-col overflow-hidden",
+        "glass-panel shadow-glass flex flex-col overflow-hidden",
         isInline 
           ? "h-full w-full" 
-          : "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[calc(100vw-2rem)] h-[calc(100vh-8rem)] sm:h-[600px] max-h-[calc(100vh-8rem)] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-emerald-100 z-[60]"
+          : "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-2rem)] sm:w-[400px] max-w-[calc(100vw-2rem)] h-[calc(100vh-8rem)] sm:h-[600px] max-h-[calc(100vh-8rem)] rounded-xl border border-white/20 z-[60]"
       )}
     >
       {/* Professional Header */}
-      <div className="px-6 py-4 bg-emerald-500 text-white flex justify-between items-center shrink-0 shadow-md">
+      <div className="px-6 py-4 bg-primary-500/80 backdrop-blur-md border-b border-white/10 text-white flex justify-between items-center shrink-0 shadow-md">
         <div className="flex items-center gap-3">
            <div className="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-colors duration-200">
               <MessageSquare className="h-4 w-4" />
@@ -135,17 +135,17 @@ const ChatWindow = ({ pickupId, isSupport = false, supportUserId, onClose, mode 
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
+      <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-900/50 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
         {loading ? (
              <div className="h-full flex items-center justify-center">
-                <Loader2 className="h-5 w-5 text-slate-400 animate-spin" />
+                <Loader2 className="h-5 w-5 text-white/60 animate-spin" />
              </div>
         ) : messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-40">
-                <div className="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center">
-                    <MessageSquare className="h-5 w-5 text-slate-400" />
+            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-70">
+                <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center border border-white/20 shadow-sm">
+                    <MessageSquare className="h-5 w-5 text-white/80" />
                 </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">
                     {isSupport ? 'Need help? Message the team below.' : 'Contact established. Send a message.'}
                 </p>
             </div>
@@ -160,16 +160,16 @@ const ChatWindow = ({ pickupId, isSupport = false, supportUserId, onClose, mode 
                         className={cn("flex flex-col", isMe ? "items-end" : "items-start")}
                     >
                         <div className={cn(
-                            "max-w-[85%] px-4 py-3 rounded-lg text-xs leading-relaxed font-medium shadow-sm",
+                            "max-w-[85%] px-4 py-3 rounded-lg text-xs leading-relaxed font-medium shadow-sm backdrop-blur-md",
                             isMe 
-                                ? "bg-emerald-500 text-white rounded-tr-none" 
-                                : "bg-white text-slate-700 border border-emerald-100 rounded-tl-none"
+                                ? "bg-primary-500 text-white rounded-tr-none shadow-[0_0_15px_rgba(34,197,94,0.2)]" 
+                                : "bg-white/10 text-white border border-white/20 rounded-tl-none"
                         )}>
                             {msg.content}
                         </div>
                         <div className="flex items-center gap-1.5 mt-1.5 px-0.5">
-                            {!isMe && <span className="text-[9px] font-bold text-emerald-500 uppercase">{msg.sender?.name?.split(' ')[0] || 'User'}</span>}
-                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">
+                            {!isMe && <span className="text-[9px] font-bold text-primary-400 uppercase">{msg.sender?.name?.split(' ')[0] || 'User'}</span>}
+                            <span className="text-[9px] font-bold text-white/50 uppercase tracking-tighter">
                                 {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                         </div>
@@ -181,18 +181,18 @@ const ChatWindow = ({ pickupId, isSupport = false, supportUserId, onClose, mode 
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSend} className="p-4 bg-white border-t border-slate-100 flex gap-3 items-center">
+      <form onSubmit={handleSend} className="p-4 bg-slate-950/70 border-t border-white/20 flex gap-3 items-center backdrop-blur-md">
         <input 
           type="text" 
           placeholder="Type a message..." 
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
-          className="flex-1 bg-slate-50 border border-emerald-100 focus:border-slate-900 rounded-lg px-4 py-3 text-xs font-medium outline-none transition-all placeholder:text-slate-400"
+          className="flex-1 bg-white/10 border border-white/20 focus:border-primary-500 text-white rounded-lg px-4 py-3 text-xs font-medium outline-none transition-all placeholder:text-white/50 shadow-inner"
         />
         <button 
           type="submit"
           disabled={!newMessage.trim()}
-          className="bg-emerald-500 text-white p-3 rounded-lg shadow-md hover:bg-emerald-400 hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-30 disabled:hover:bg-emerald-500 disabled:hover:scale-100"
+          className="bg-primary-500 text-white p-3 rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:bg-primary-400 hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-30 disabled:hover:bg-primary-500 disabled:hover:scale-100"
         >
           <Send className="h-4 w-4" />
         </button>
